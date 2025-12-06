@@ -1,20 +1,106 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# 🌱 AI-AgroDoctor  
+### AI-powered Plant Disease Detection System
 
-# Run and deploy your AI Studio app
+**AI-AgroDoctor** is an advanced AI-driven plant disease detection system built using deep learning and computer vision.  
+Users can upload plant leaf images and instantly receive disease predictions, confidence scores, and treatment suggestions.  
+This project aims to help farmers, agriculture students, and developers by offering real-time crop health diagnostics.
 
-This contains everything you need to run your app locally.
+---
 
-View your app in AI Studio: https://ai.studio/apps/drive/1u67Rl2y1lnE1z7GGGA0X5BHcPJmXl1sI
+## 🚀 Features
+- 🌿 AI-based plant leaf disease detection (CNN / ViT models)  
+- ⚡ Real-time prediction  
+- 🧠 High-accuracy model  
+- 🧪 Preprocessing & training notebooks included  
+- 📱 Web-based frontend + REST API backend  
+- 📊 Grad-CAM explainability (optional)  
+- 🎯 Farmer-friendly UI  
 
-## Run Locally
+---
 
-**Prerequisites:**  Node.js
+## 📂 Project Structure
+AI-AgroDoctor/
+│── dataset/
+│── notebooks/
+│ ├── training.ipynb
+│ ├── preprocessing.ipynb
+│── model/
+│ ├── agrodoctor_model.h5 (or .pt)
+│── api/
+│ ├── app.py (FastAPI/Flask backend)
+│── frontend/
+│ ├── index.html
+│ ├── style.css
+│ ├── script.js
+│── utils/
+│ ├── helper.py
+│── requirements.txt
+│── README.md
 
+yaml
+Copy code
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+---
+
+## 🔧 Tech Stack
+- Python  
+- TensorFlow / PyTorch  
+- OpenCV  
+- NumPy / Pandas  
+- FastAPI / Flask  
+- HTML, CSS, JavaScript  
+
+---
+
+## 🧠 Model Training
+The model is trained using:
+- **PlantVillage Dataset**
+- Optional real-time field images
+
+### Training Steps
+1. Load & preprocess dataset  
+2. Apply augmentation  
+3. Train model (CNN / ViT)  
+4. Validate accuracy  
+5. Export best-performing model  
+
+All training files are available inside `notebooks/`.
+
+---
+
+## 📡 API (FastAPI Example)
+```python
+import requests
+
+url = "http://localhost:8000/predict"
+file = {"file": open("leaf.jpg", "rb")}
+response = requests.post(url, files=file)
+
+print(response.json())
+🖥️ Frontend Workflow
+User uploads a leaf image
+
+Image is sent to backend
+
+Model predicts disease
+
+Output displayed: disease name, confidence, treatment
+
+🩺 Sample API Output
+json
+Copy code
+{
+  "disease": "Tomato Early Blight",
+  "confidence": "97.2%",
+  "treatment": "Use Mancozeb fungicide and remove infected leaves."
+}
+🌾 Use Cases
+Farmers checking crop health
+
+Smart agriculture solutions
+
+Agriculture ML/AI projects
+
+Agri-tech startups
+
+Research & field studies
