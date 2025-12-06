@@ -1,0 +1,9 @@
+{
+  "name": "AI AgroDoctor",
+  "description": "An AI-powered assistant for farmers to diagnose plant diseases, offering organic and chemical treatments with voice and image support.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation",
+    "camera"
+  ]
+}
